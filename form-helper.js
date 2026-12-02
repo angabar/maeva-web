@@ -61,6 +61,7 @@ export function createForm({ form, initialValues, validate, onSubmit }) {
     };
 
     const resetForm = (values = initialValues) => {
+        form.reset();
         state.values = { ...values };
         state.errors = {};
         state.touched = {};

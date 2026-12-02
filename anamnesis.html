@@ -11,67 +11,248 @@
             rel="stylesheet"
         />
         <link href="./styles.css" rel="stylesheet" />
+        <script
+            src="https://cdn.jsdelivr.net/npm/signature_pad@5.1.7/dist/signature_pad.umd.min.js"
+            defer
+        ></script>
         <script type="module" src="./anamnesis.js" defer></script>
     </head>
     <body class="booking-page">
         <main class="booking-container">
             <section class="booking-card">
                 <h1>Anamnesis</h1>
-                <p>Déjanos tus datos y nos pondremos en contacto contigo.</p>
+                <p>Completa estos datos antes de tu sesión de quiromasaje.</p>
 
                 <form id="booking-form" class="booking-form" novalidate>
+                    <h2>Datos e historia</h2>
+
                     <div class="form-field">
-                        <label for="name">Nombre</label>
-                        <input id="name" name="name" type="text" autocomplete="name" />
-                        <small data-error-for="name"></small>
+                        <label for="full-name">Nombre y apellidos</label>
+                        <input
+                            id="full-name"
+                            name="fullName"
+                            type="text"
+                            autocomplete="name"
+                        />
+                        <small data-error-for="fullName"></small>
                     </div>
 
                     <div class="form-field">
-                        <label for="email">Email</label>
-                        <input id="email" name="email" type="email" autocomplete="email" />
-                        <small data-error-for="email"></small>
+                        <label for="birth-age"
+                            >Fecha de nacimiento / edad</label
+                        >
+                        <input id="birth-age" name="birthAge" type="text" />
+                        <small data-error-for="birthAge"></small>
                     </div>
 
                     <div class="form-field">
-                        <label for="phone">Teléfono</label>
-                        <input id="phone" name="phone" type="tel" autocomplete="tel" />
-                        <small data-error-for="phone"></small>
+                        <label for="phone-email">Teléfono / email</label>
+                        <input
+                            id="phone-email"
+                            name="phoneEmail"
+                            type="text"
+                            autocomplete="tel"
+                        />
+                        <small data-error-for="phoneEmail"></small>
                     </div>
 
                     <div class="form-field">
-                        <label for="massage">Tipo de masaje</label>
-                        <select id="massage" name="massage">
-                            <option value="">Selecciona una opción</option>
-                            <option>Desconexión parcial · 30 minutos</option>
-                            <option>Desconexión profunda · 55 minutos</option>
-                            <option>Calor terapéutico · 55 minutos</option>
-                            <option>Mavera Natura · 90 minutos</option>
-                            <option>Liberación estilo Mavera · 55 minutos</option>
-                            <option>Bruxismo y tensión mandibular</option>
-                            <option>Fascitis plantar</option>
-                            <option>Molestias asociadas a la ciática</option>
-                        </select>
-                        <small data-error-for="massage"></small>
+                        <label for="history">Resumen de historia</label>
+                        <textarea
+                            id="history"
+                            name="history"
+                            rows="5"
+                            placeholder="Lesiones, cirugías, problemas musculares o articulares, hernias, problemas circulatorios o cardiacos..."
+                        ></textarea>
+                        <small data-error-for="history"></small>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-field">
-                            <label for="date">Fecha preferida</label>
-                            <input id="date" name="date" type="date" />
-                            <small data-error-for="date"></small>
+                    <div class="form-field">
+                        <label for="medications"
+                            >Medicamentos y enfermedades crónicas</label
+                        >
+                        <textarea
+                            id="medications"
+                            name="medications"
+                            rows="4"
+                        ></textarea>
+                        <small data-error-for="medications"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="consultation-reason"
+                            >Motivos de la consulta</label
+                        >
+                        <textarea
+                            id="consultation-reason"
+                            name="consultationReason"
+                            rows="4"
+                        ></textarea>
+                        <small data-error-for="consultationReason"></small>
+                    </div>
+
+                    <h2>Datos personales de interés</h2>
+
+                    <div class="form-field">
+                        <label for="profession">Profesión</label>
+                        <input id="profession" name="profession" type="text" />
+                        <small data-error-for="profession"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sport">Deporte</label>
+                        <input id="sport" name="sport" type="text" />
+                        <small data-error-for="sport"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sitting-hours">Horas sentado</label>
+                        <input
+                            id="sitting-hours"
+                            name="sittingHours"
+                            type="number"
+                            min="0"
+                            step="0.5"
+                        />
+                        <small data-error-for="sittingHours"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sleep-stress"
+                            >Calidad del sueño / nivel de estrés (0-10)</label
+                        >
+                        <input
+                            id="sleep-stress"
+                            name="sleepStress"
+                            type="number"
+                            min="0"
+                            max="10"
+                        />
+                        <small data-error-for="sleepStress"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="physical-activity"
+                            >Nivel de actividad física</label
+                        >
+                        <textarea
+                            id="physical-activity"
+                            name="physicalActivity"
+                            rows="3"
+                        ></textarea>
+                        <small data-error-for="physicalActivity"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="food">Alimentación</label>
+                        <textarea id="food" name="food" rows="3"></textarea>
+                        <small data-error-for="food"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="postural-observation"
+                            >Observación postural</label
+                        >
+                        <textarea
+                            id="postural-observation"
+                            name="posturalObservation"
+                            rows="3"
+                        ></textarea>
+                        <small data-error-for="posturalObservation"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="trigger-points">Puntos gatillo</label>
+                        <textarea
+                            id="trigger-points"
+                            name="triggerPoints"
+                            rows="3"
+                        ></textarea>
+                        <small data-error-for="triggerPoints"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="treatment-plan">Plan de tratamiento</label>
+                        <textarea
+                            id="treatment-plan"
+                            name="treatmentPlan"
+                            rows="4"
+                        ></textarea>
+                        <small data-error-for="treatmentPlan"></small>
+                    </div>
+
+                    <h2>Protección de datos personales</h2>
+
+                    <div class="privacy-notice">
+                        <p>
+                            En cumplimiento de lo dispuesto en el Reglamento
+                            (UE) 2016/679 de Protección de Datos (RGPD) y la Ley
+                            Orgánica 3/2018 (LOPDGDD), se informa al cliente de
+                            que los datos personales facilitados serán tratados
+                            por Maida Jiménez Carral con DNI: 17600492H, con la
+                            finalidad de gestionar la prestación del servicio de
+                            quiromasaje, así como el seguimiento del tratamiento
+                            realizado.
+                        </p>
+                        <p>
+                            Los datos serán conservados durante el tiempo
+                            necesario para cumplir con la finalidad para la que
+                            fueron recabados y no serán cedidos a terceros,
+                            salvo obligación legal.
+                        </p>
+                        <p>
+                            El cliente podrá ejercer sus derechos de acceso,
+                            rectificación, supresión, limitación y oposición al
+                            tratamiento de sus datos, así como el derecho a la
+                            portabilidad, mediante solicitud escrita dirigida a
+                            +34604951956 o maidajimc@gmail.com.
+                        </p>
+                        <p>
+                            Asimismo, declara haber sido informado/a del
+                            tratamiento de sus datos personales y autoriza
+                            expresamente su uso para los fines indicados.
+                            Confirma que la información proporcionada es veraz y
+                            completa, no omitiendo ningún dato relevante sobre
+                            su estado de salud, asumiendo la responsabilidad
+                            derivada de cualquier omisión. Entiende que el
+                            quiromasaje no sustituye en ningún caso un
+                            tratamiento médico ni fisioterapéutico. Autoriza de
+                            forma voluntaria la realización del masaje.
+                        </p>
+                    </div>
+
+                    <div class="form-field consent-field">
+                        <label class="checkbox-label" for="consent">
+                            <input
+                                id="consent"
+                                name="consent"
+                                type="checkbox"
+                            />
+                            <span
+                                >He leído y acepto la política de protección de
+                                datos.</span
+                            >
+                        </label>
+                        <small data-error-for="consent"></small>
+                    </div>
+
+                    <div class="form-field signature-field">
+                        <label for="signature-pad">Firma</label>
+                        <div class="signature-box">
+                            <canvas
+                                id="signature-pad"
+                                aria-label="Área para dibujar la firma"
+                            ></canvas>
                         </div>
-
-                        <div class="form-field">
-                            <label for="time">Hora preferida</label>
-                            <input id="time" name="time" type="time" />
-                            <small data-error-for="time"></small>
-                        </div>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="message">Mensaje (opcional)</label>
-                        <textarea id="message" name="message" rows="4"></textarea>
-                        <small data-error-for="message"></small>
+                        <input id="signature" name="signature" type="hidden" />
+                        <button
+                            id="clear-signature"
+                            class="clear-signature"
+                            type="button"
+                        >
+                            Borrar firma
+                        </button>
+                        <small data-error-for="signature"></small>
                     </div>
 
                     <button class="booking-submit" type="submit">

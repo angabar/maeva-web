@@ -3,44 +3,67 @@ import { createForm } from "./form-helper.js";
 const form = document.querySelector("#booking-form");
 const submitButton = form.querySelector("[type=submit]");
 const statusMessage = document.querySelector("#form-status");
+const signatureCanvas = document.querySelector("#signature-pad");
+const clearSignatureButton = document.querySelector("#clear-signature");
 
 const initialValues = {
-    name: "",
-    email: "",
-    phone: "",
-    massage: "",
-    date: "",
-    time: "",
-    message: "",
+    fullName: "",
+    birthAge: "",
+    phoneEmail: "",
+    history: "",
+    medications: "",
+    consultationReason: "",
+    consent: false,
+    formDate: "",
+    profession: "",
+    sport: "",
+    sittingHours: "",
+    sleepStress: "",
+    physicalActivity: "",
+    food: "",
+    posturalObservation: "",
+    triggerPoints: "",
+    treatmentPlan: "",
+    signature: "",
 };
 
 const validate = (values) => {
     const errors = {};
 
-    if (!values.name.trim()) {
-        errors.name = "Escribe tu nombre.";
+    if (!values.fullName.trim()) {
+        errors.fullName = "Escribe tu nombre y apellidos.";
     }
 
-    if (!values.email.trim()) {
-        errors.email = "Escribe tu email.";
-    } else if (!/^\S+@\S+\.\S+$/.test(values.email)) {
-        errors.email = "Introduce un email válido.";
+    if (!values.birthAge.trim()) {
+        errors.birthAge = "Indica tu fecha de nacimiento o edad.";
     }
 
-    if (!values.phone.trim()) {
-        errors.phone = "Escribe tu teléfono.";
+    if (!values.phoneEmail.trim()) {
+        errors.phoneEmail = "Indica tu teléfono y email.";
     }
 
-    if (!values.massage) {
-        errors.massage = "Selecciona un tipo de masaje.";
+    if (!values.history.trim()) {
+        errors.history = "Describe brevemente tu historia.";
     }
 
-    if (!values.date) {
-        errors.date = "Selecciona una fecha.";
+    if (!values.medications.trim()) {
+        errors.medications = "Indica tus medicamentos o enfermedades crónicas. Si no tienes, escribe ‘Ninguno’.";
     }
 
-    if (!values.time) {
-        errors.time = "Selecciona una hora.";
+    if (!values.consultationReason.trim()) {
+        errors.consultationReason = "Indica el motivo de la consulta.";
+    }
+
+    if (!values.consent) {
+        errors.consent = "Debes aceptar la política de protección de datos.";
+    }
+
+    if (!values.formDate) {
+        errors.formDate = "Selecciona la fecha.";
+    }
+
+    if (!values.signature) {
+        errors.signature = "Dibuja tu firma para continuar.";
     }
 
     return errors;
@@ -62,7 +85,7 @@ const render = (state) => {
     });
 
     submitButton.disabled = state.isSubmitting;
-        submitButton.textContent = state.isSubmitting ? "Enviando..." : "Enviar anamnesis";
+    submitButton.textContent = state.isSubmitting ? "Enviando..." : "Enviar anamnesis";
 
     if (state.submitError) {
         showSubmissionMessage(state.submitError, "error");
@@ -81,7 +104,43 @@ const bookingForm = createForm({
             "success",
         );
         bookingForm.resetForm();
+        signaturePad.clear();
     },
 });
 
+const signaturePad = new SignaturePad(signatureCanvas, {
+    backgroundColor: "rgb(255, 255, 255)",
+    penColor: "rgb(39, 39, 39)",
+});
+
+const syncSignature = () => {
+    bookingForm.setFieldValue(
+        "signature",
+        signaturePad.isEmpty() ? "" : signaturePad.toDataURL("image/png"),
+    );
+};
+
+const resizeSignatureCanvas = () => {
+    const data = signaturePad.toData();
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+
+    signatureCanvas.width = signatureCanvas.offsetWidth * ratio;
+    signatureCanvas.height = signatureCanvas.offsetHeight * ratio;
+    signatureCanvas.getContext("2d").scale(ratio, ratio);
+    signaturePad.clear();
+
+    if (data.length > 0) {
+        signaturePad.fromData(data);
+    }
+};
+
+signaturePad.addEventListener("endStroke", syncSignature);
+clearSignatureButton.addEventListener("click", () => {
+    signaturePad.clear();
+    bookingForm.setFieldValue("signature", "");
+    bookingForm.setFieldTouched("signature");
+});
+
+window.addEventListener("resize", resizeSignatureCanvas);
+resizeSignatureCanvas();
 bookingForm.subscribe(render);
