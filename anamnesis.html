@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Anamnesis | Mavera Quiromasajes</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+            rel="stylesheet"
+        />
+        <link href="./styles.css" rel="stylesheet" />
+        <script type="module" src="./anamnesis.js" defer></script>
+    </head>
+    <body class="booking-page">
+        <main class="booking-container">
+            <section class="booking-card">
+                <h1>Anamnesis</h1>
+                <p>Déjanos tus datos y nos pondremos en contacto contigo.</p>
+
+                <form id="booking-form" class="booking-form" novalidate>
+                    <div class="form-field">
+                        <label for="name">Nombre</label>
+                        <input id="name" name="name" type="text" autocomplete="name" />
+                        <small data-error-for="name"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" />
+                        <small data-error-for="email"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Teléfono</label>
+                        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+                        <small data-error-for="phone"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="massage">Tipo de masaje</label>
+                        <select id="massage" name="massage">
+                            <option value="">Selecciona una opción</option>
+                            <option>Desconexión parcial · 30 minutos</option>
+                            <option>Desconexión profunda · 55 minutos</option>
+                            <option>Calor terapéutico · 55 minutos</option>
+                            <option>Mavera Natura · 90 minutos</option>
+                            <option>Liberación estilo Mavera · 55 minutos</option>
+                            <option>Bruxismo y tensión mandibular</option>
+                            <option>Fascitis plantar</option>
+                            <option>Molestias asociadas a la ciática</option>
+                        </select>
+                        <small data-error-for="massage"></small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="date">Fecha preferida</label>
+                            <input id="date" name="date" type="date" />
+                            <small data-error-for="date"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="time">Hora preferida</label>
+                            <input id="time" name="time" type="time" />
+                            <small data-error-for="time"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Mensaje (opcional)</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                        <small data-error-for="message"></small>
+                    </div>
+
+                    <button class="booking-submit" type="submit">
+                        Enviar anamnesis
+                    </button>
+                    <p id="form-status" class="form-status" role="status"></p>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

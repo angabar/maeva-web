@@ -64,9 +64,9 @@ massagesList.innerHTML = massages
                 <div class="single-massage-type-content">
                     <h3>${title}</h3>
                     <p class="single-massage-type-content-description">${description}</p>
-                    <button class="single-massage-type-button" type="button">
+                    <a class="single-massage-type-button" href="./anamnesis.html">
                         Reserva
-                    </button>
+                    </a>
                 </div>
             </article>
         `,

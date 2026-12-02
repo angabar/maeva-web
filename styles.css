@@ -44,6 +44,7 @@ body {
 }
 
 .portait-button {
+    display: inline-block;
     font-size: 20px;
     border-radius: 50px;
     padding: 12px 18px;
@@ -52,6 +53,7 @@ body {
     background-color: #8e9162;
     color: white;
     font-family: "Open Sans", sans-serif;
+    text-decoration: none;
 }
 
 .massages-type {
@@ -111,6 +113,7 @@ body {
 }
 
 .single-massage-type-button {
+    display: block;
     cursor: pointer;
     border-radius: 50px;
     border: none;
@@ -119,6 +122,126 @@ body {
     padding: 8px 12px;
     font-size: 18px;
     font-family: "Open Sans", sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+
+.booking-page {
+    min-height: 100vh;
+    background-color: rgb(240, 240, 240);
+}
+
+.booking-container {
+    width: min(100% - 40px, 680px);
+    margin: 0 auto;
+    padding: 32px 0 60px;
+}
+
+.booking-back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #555b3c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.booking-card {
+    padding: 32px;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.booking-card h1 {
+    margin-top: 0;
+}
+
+.booking-card > p {
+    color: #333333;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 2px solid #d9d28b;
+    border-color: #8e9162;
+}
+
+.form-field input.has-error,
+.form-field select.has-error {
+    border-color: #bd4d4d;
+}
+
+.form-field small {
+    min-height: 18px;
+    color: #bd4d4d;
+}
+
+.booking-submit {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 50px;
+    background-color: #8e9162;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 18px;
+}
+
+.booking-submit:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.form-status {
+    min-height: 22px;
+    margin: 0;
+    text-align: center;
+}
+
+.form-status.success {
+    color: #477044;
+}
+
+.form-status.error {
+    color: #bd4d4d;
 }
 
 .give-a-massage {
@@ -212,6 +335,14 @@ body {
 
     .single-massage-type-content {
         width: auto;
+    }
+
+    .booking-card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
     }
 
     .give-a-massage {
