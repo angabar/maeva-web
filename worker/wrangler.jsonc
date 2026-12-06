@@ -1,0 +1,17 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "maeva-anamnesis-api",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-12-06",
+    "send_email": [
+        {
+            "name": "EMAIL",
+            "remote": true
+        }
+    ],
+    "vars": {
+        "ALLOWED_ORIGIN": "https://maveraquiromasajes.com",
+        "MAIL_FROM": "anamnesis@maveraquiromasajes.com",
+        "RECIPIENT_EMAIL": "enriccc15@gmail.com"
+    }
+}
