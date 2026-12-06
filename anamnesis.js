@@ -164,6 +164,17 @@ const createAnamnesisPdf = (values) => {
     addField("Medicamentos y enfermedades crónicas", values.medications);
     addField("Motivos de la consulta", values.consultationReason);
 
+    addTitle("Datos personales de interés");
+    addField("Profesión", values.profession);
+    addField("Deporte", values.sport);
+    addField("Horas sentado", values.sittingHours);
+    addField("Calidad del sueño / nivel de estrés (0-10)", values.sleepStress);
+    addField("Nivel de actividad física", values.physicalActivity);
+    addField("Alimentación", values.food);
+    addField("Observación postural", values.posturalObservation);
+    addField("Puntos gatillo", values.triggerPoints);
+    addField("Plan de tratamiento", values.treatmentPlan);
+
     addTitle("Protección de datos personales");
     const privacyLines = document.splitTextToSize(privacySummary, contentWidth);
     ensureSpace(privacyLines.length * 4.5 + 12);
@@ -183,19 +194,6 @@ const createAnamnesisPdf = (values) => {
     cursor += 4;
     document.addImage(values.signature, "PNG", margin, cursor, 80, 38);
     cursor += 45;
-
-    document.addPage();
-    cursor = 20;
-    addTitle("Datos personales de interés");
-    addField("Profesión", values.profession);
-    addField("Deporte", values.sport);
-    addField("Horas sentado", values.sittingHours);
-    addField("Calidad del sueño / nivel de estrés (0-10)", values.sleepStress);
-    addField("Nivel de actividad física", values.physicalActivity);
-    addField("Alimentación", values.food);
-    addField("Observación postural", values.posturalObservation);
-    addField("Puntos gatillo", values.triggerPoints);
-    addField("Plan de tratamiento", values.treatmentPlan);
 
     return document.output("arraybuffer");
 };
