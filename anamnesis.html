@@ -15,6 +15,14 @@
             src="https://cdn.jsdelivr.net/npm/signature_pad@5.1.7/dist/signature_pad.umd.min.js"
             defer
         ></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"
+            defer
+        ></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/openpgp@6.1.0/dist/openpgp.min.js"
+            defer
+        ></script>
         <script type="module" src="./anamnesis.js" defer></script>
     </head>
     <body class="booking-page">
@@ -234,6 +242,12 @@
                             >
                         </label>
                         <small data-error-for="consent"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="form-date">Fecha</label>
+                        <input id="form-date" name="formDate" type="date" />
+                        <small data-error-for="formDate"></small>
                     </div>
 
                     <div class="form-field signature-field">
